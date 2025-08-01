@@ -1,0 +1,48 @@
+# Compiled binary
+*.exe
+*.out
+*.app
+*.dll
+*.so
+*.dylib
+
+# Build directories
+/build
+/build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Qt-specific
+*.autosave
+*.user
+*.pro.user
+*.qmake.stash
+*.qmake.cache
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+*.obj
+*.pdb
+*.lib
+*.exp
+*.idb
+
+# Logs
+*.log
+
+# Generated files
+ui_*.h
+moc_*.cpp
+qrc_*.cpp
+
+# Icon or dataset files (if you want)
+# icon.png
