@@ -1,0 +1,27 @@
+{
+  "last_run": 1755063958,
+  "privacy": {
+    "metrics_retention_days": 30,
+    "store_metrics": false
+  },
+  "ui": {
+    "minimize_to_tray": true,
+    "notifications_enabled": true,
+    "show_status_window": true,
+    "start_with_system": false
+  },
+  "vision": {
+    "blink_duration_ms": 150,
+    "camera_index": 0,
+    "closed_eye_threshold_ms": 1000,
+    "ear_threshold": 0.25,
+    "fps_limit": 30,
+    "min_face_size": 100
+  },
+  "wellness": {
+    "break_duration_seconds": 20,
+    "break_interval_minutes": 20,
+    "look_distance_feet": 20,
+    "min_blink_rate_per_minute": 12
+  }
+}
