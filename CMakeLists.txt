@@ -1,4 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
+
+# Include vcpkg helper before project()
+include(cmake/VcpkgHelper.cmake)
+
 project(EyeHealth
     VERSION 1.0.0
     DESCRIPTION "Desktop Eye Health Monitoring Application"
@@ -28,6 +32,7 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
 # Options
 option(BUILD_TESTS "Build unit tests" ON)
 option(WITH_CAMERA_TESTS "Enable camera integration tests" OFF)
+option(WITH_OPENCV "Enable OpenCV for camera capture and landmark detection" ON)
 
 # Third party dependencies
 include(FetchContent)
@@ -67,7 +72,25 @@ if(BUILD_TESTS)
     include(GoogleTest)
 endif()
 
-# Find system dependencies (wxWidgets optional for Phase 0)
+# Find system dependencies
+# OpenCV for camera capture and image processing
+if(WITH_OPENCV)
+    # Use vcpkg installed OpenCV (opencv4 package)
+    set(OpenCV_DIR "${CMAKE_CURRENT_SOURCE_DIR}/vcpkg/installed/${VCPKG_TARGET_TRIPLET}/share/opencv4")
+    find_package(OpenCV REQUIRED)
+    if(OpenCV_FOUND)
+        message(STATUS "OpenCV ${OpenCV_VERSION} found - Camera integration enabled")
+        set(HAVE_OPENCV ON)
+    else()
+        message(WARNING "OpenCV not found - Camera integration disabled")
+        set(HAVE_OPENCV OFF)
+    endif()
+else()
+    set(HAVE_OPENCV OFF)
+    message(STATUS "OpenCV disabled by option - Camera integration disabled")
+endif()
+
+# wxWidgets optional for Phase 0
 find_package(wxWidgets COMPONENTS core base)
 if(wxWidgets_FOUND)
     include(${wxWidgets_USE_FILE})
